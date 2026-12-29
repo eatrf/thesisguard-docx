@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesisguard-docx"
+version = "0.1.0"
+description = "Pure-local Word (.docx) thesis pre-flight auditor: 300 DPI image check, figure/table/equation cross-references, three-line table converter, and non-destructive Word comments."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "eatrf"}]
+dependencies = [
+  "python-docx>=1.2.0",
+  "lxml>=5.0.0",
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+]
+
+[project.scripts]
+thesisguard = "thesisguard_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
